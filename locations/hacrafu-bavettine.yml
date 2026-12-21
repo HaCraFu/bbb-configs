@@ -12,7 +12,7 @@ contacts:
 hosts:
   - hostname: hacrafu-bavettine
     role: corerouter
-    model: "glinet_gl-ar300m16"
+    model: "genexis_pulse-ex400"
     wireless_profile: freifunk_hacrafu
     host__rclocal__to_merge:
       - |
@@ -22,8 +22,8 @@ hosts:
 
 ipv6_prefix: "2001:bf7:850:4500::/56"
 
-# dhcp      10.248.71.192/28
-# mesh      10.31.252.234/31
+# DHCP      10.248.71.192/28
+# MESH      10.31.252.234/31
 # MGMT      10.31.194.155/32
 # TUNNEL    10.31.194.156/31
 
