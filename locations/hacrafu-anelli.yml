@@ -10,10 +10,9 @@ contacts:
   - "freifunk@hacrafu.de"
 
 hosts:
-
   - hostname: hacrafu-anelli
     role: corerouter
-    model: "glinet_gl-ar300m16"
+    model: "genexis_pulse-ex400"
     wireless_profile: freifunk_hacrafu
     host__rclocal__to_merge:
       - |
@@ -24,17 +23,26 @@ hosts:
 ipv6_prefix: "2001:bf7:850:4200::/56"
 
 # dhcp      10.31.194.128/28
-# mesh      10.31.26.227/32
+# mesh      10.31.13.102/31
 # MGMT      10.31.26.228/32
 # TUNNEL    10.31.194.144/31
 
 networks:
+  # MESH - 5 GHz 802.11s
+  - vid: 20
+    role: mesh
+    name: mesh_5g
+    prefix: 10.31.13.102/32
+    ipv6_subprefix: -20
+    mesh_ap: hacrafu-anelli
+    mesh_radio: 11a_standard
+    mesh_iface: mesh
 
   # MESH - 2.4 GHz 802.11s
   - vid: 21
     role: mesh
     name: mesh_2g
-    prefix: 10.31.26.227/32
+    prefix: 10.31.13.103/32
     ipv6_subprefix: -21
     mesh_ap: hacrafu-anelli
     mesh_radio: 11g_standard
@@ -56,7 +64,7 @@ networks:
     prefix: 10.31.26.228/32
     gateway: 1
     dns: 1
-    ipv6_subprefix: 1
+    ipv6_subprefix: 2
     assignments:
       hacrafu-anelli: 1
 
@@ -77,6 +85,10 @@ networks:
     wireguard_port: 51821
 
 # AP-id, wifi-channel, bandwidth, txpower
+location__channel_assignments_11a_standard__to_merge:
+  hacrafu-anelli: 36-40
+
+# AP-id, wifi-channel, bandwidth, txpower
 location__channel_assignments_11g_standard__to_merge:
   hacrafu-anelli: 13-20
 
@@ -88,3 +100,5 @@ ssh_keys:
     key: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEHrBKcGS+pyrN4MvRNqg7TPA2EsJ0cDCYLjrDRlTO6k HaCraFu bob@bobgoehler.de
   - comment: Peter
     key: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFIzevq2nqgb0rBAEEcDEkAIu24aTiWIkem3+59a6h10 HaCraFu Petersilie
+  - comment: Flupsy
+    key: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHG1Y5nkEm3yUIF1nQkbO8G2qHgtAz5b5Os9o5hVjyQZ HaCraFu Flupsy
