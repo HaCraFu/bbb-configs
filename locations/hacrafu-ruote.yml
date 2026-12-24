@@ -1,86 +1,87 @@
 ---
 
 location: hacrafu-ruote
-location_nice: Petershagen/Eggersdorf, Testbed Jugi
-latitude: 52.527730
-longitude: 13.785621
+location_nice: Petershagen/Eggersdorf
+# latitude: 52.0
+# longitude: 13.0
 contact_name: "Hacken Craften Funken e.V."
 contact_nickname: "HaCraFu e.V."
 contacts:
   - "freifunk@hacrafu.de"
 
 hosts:
-
   - hostname: hacrafu-ruote
     role: corerouter
-    model: "tplink_tl-wdr4900-v1"
-    wireless_profile: freifunk_hacrafu
+    model: "genexis_pulse-ex400"
+    wireless_profile: wp_ruote
+    wifi_roaming: true
     host__rclocal__to_merge:
       - |
-        uci set network.vlan_22.ports='lan1:t lan2:t lan3:t lan4:t'
-        uci set network.vlan_23.ports='lan1:t lan2:t lan3:t lan4:t'
-        uci set network.vlan_24.ports='lan1:t lan2:t lan3:t lan4:t'
-        uci set network.vlan_25.ports='lan1:t lan2:t lan3:t lan4:t'
-        uci set network.vlan_26.ports='lan1:t lan2:t lan3:t lan4:t'
-        uci set network.vlan_27.ports='lan1:t lan2:t lan3:t lan4:t'
-        uci set network.vlan_28.ports='lan1:t lan2:t lan3:t lan4:t'
-        uci set network.vlan_29.ports='lan1:t lan2:t lan3:t lan4:t'
-        uci set network.vlan_40.ports='lan1:u lan2:t lan3:t lan4:t'
-        uci set network.vlan_42.ports='lan1:t lan2:t lan3:t lan4:t'
+        uci set network.vlan_22.ports='lan1:t'
+        uci set network.vlan_23.ports='lan1:t'
+        uci set network.vlan_24.ports='lan1:t'
+        uci set network.vlan_25.ports='lan1:t'
+        uci set network.vlan_26.ports='lan1:t'
+        uci set network.vlan_27.ports='lan1:t'
+        uci set network.vlan_28.ports='lan1:t'
+        uci set network.vlan_29.ports='lan1:t'
+        uci set network.vlan_40.ports='lan1:t'
+        uci set network.vlan_41.ports='lan1:t'
+        uci set network.vlan_42.ports='lan1:t'
         uci set network.vlan_50.ports='wan:u'
         uci commit network; reload_config
 
   - hostname: hacrafu-ruote-ap-10
     role: ap
     model: "tplink_cpe210-v1"
-    wireless_profile: freifunk_hacrafu
+    wireless_profile: wp_ruote
     wifi_roaming: true
 
   - hostname: hacrafu-ruote-ap-11
     role: ap
     model: "tplink_cpe210-v3"
-    wireless_profile: freifunk_hacrafu
+    wireless_profile: wp_ruote
     wifi_roaming: true
 
   - hostname: hacrafu-ruote-ap-12
     role: ap
     model: "tplink_cpe210-v3"
-    wireless_profile: freifunk_hacrafu
+    wireless_profile: wp_ruote
     wifi_roaming: true
 
   - hostname: hacrafu-ruote-ap-13
     role: ap
     model: "tplink_cpe210-v1"
-    wireless_profile: freifunk_hacrafu
+    wireless_profile: wp_ruote
     wifi_roaming: true
 
   - hostname: hacrafu-ruote-ap-14
     role: ap
     model: "tplink_cpe210-v3"
-    wireless_profile: freifunk_hacrafu
+    wireless_profile: wp_ruote
     wifi_roaming: true
 
   - hostname: hacrafu-ruote-ap-15
     role: ap
     model: "tplink_cpe210-v3"
-    wireless_profile: freifunk_hacrafu
+    wireless_profile: wp_ruote
     wifi_roaming: true
 
   - hostname: hacrafu-ruote-ap-20
     role: ap
     model: "tplink_cpe510-v2"
-    wireless_profile: freifunk_hacrafu
+    wireless_profile: wp_ruote
     wifi_roaming: true
 
   - hostname: hacrafu-ruote-ap-21
     role: ap
     model: "tplink_cpe510-v3"
-    wireless_profile: freifunk_hacrafu
+    wireless_profile: wp_ruote
     wifi_roaming: true
 
 ipv6_prefix: "2001:bf7:850:2a00::/56"
 
-# DHCP    10.248.47.0/26
+# DHCP    10.248.47.0/29
 # MESH    10.248.39.128/28
 # MGMT    10.248.39.144/28
 # TUNNEL  10.31.48.178/31
@@ -103,7 +104,6 @@ networks:
     name: mesh_2g
     prefix: 10.248.39.129/32
     ipv6_subprefix: -21
-    mesh_metric_lqm: ['default 0.8']
     mesh_ap: hacrafu-ruote
     mesh_radio: 11g_standard
     mesh_iface: mesh
@@ -192,9 +192,21 @@ networks:
   - vid: 40
     role: dhcp
     inbound_filtering: true
-    enforce_client_isolation: true
-    prefix: 10.248.47.0/26
+    enforce_client_isolation: false
+    prefix: 10.248.47.0/29
     ipv6_subprefix: 0
+    assignments:
+      hacrafu-ruote: 1
+
+  # DHCP
+  - vid: 41
+    role: dhcp
+    name: ff_nat
+    nat: true
+    inbound_filtering: true
+    enforce_client_isolation: true
+    prefix: 192.168.0.0/24
+    ipv6_subprefix: 1
     assignments:
       hacrafu-ruote: 1
 
@@ -204,7 +216,7 @@ networks:
     prefix: 10.248.39.144/28
     gateway: 1
     dns: 1
-    ipv6_subprefix: 1
+    ipv6_subprefix: 2
     assignments:
       hacrafu-ruote: 1   # 45
       hacrafu-ruote-ap-10: 2  # 46
@@ -217,20 +229,20 @@ networks:
       hacrafu-ruote-ap-21: 9  # 53
 
   # Uplink
-  # - vid: 50
-  #   role: uplink
+  - vid: 50
+    role: uplink
 
-  # - role: tunnel
-  #   ifname: ts_wg0
-  #   mtu: 1280
-  #   prefix: 10.31.48.178/32
-  #   wireguard_port: 51820
+  - role: tunnel
+    ifname: ts_wg0
+    mtu: 1280
+    prefix: 10.31.48.178/32
+    wireguard_port: 51820
 
-  # - role: tunnel
-  #   ifname: ts_wg1
-  #   mtu: 1280
-  #   prefix: 10.31.48.179/32
-  #   wireguard_port: 51821
+  - role: tunnel
+    ifname: ts_wg1
+    mtu: 1280
+    prefix: 10.31.48.179/32
+    wireguard_port: 51821
 
 # AP-id, wifi-channel, bandwidth, txpower
 location__channel_assignments_11a_standard__to_merge:
@@ -241,11 +253,11 @@ location__channel_assignments_11a_standard__to_merge:
 # AP-id, wifi-channel, bandwidth, txpower
 location__channel_assignments_11g_standard__to_merge:
   hacrafu-ruote: 13-20
-  hacrafu-ruote-ap-10: 13-20
-  hacrafu-ruote-ap-11: 13-20
+  hacrafu-ruote-ap-10: 1-20
+  hacrafu-ruote-ap-11: 6-20
   hacrafu-ruote-ap-12: 13-20
-  hacrafu-ruote-ap-13: 13-20
-  hacrafu-ruote-ap-14: 13-20
+  hacrafu-ruote-ap-13: 1-20
+  hacrafu-ruote-ap-14: 6-20
   hacrafu-ruote-ap-15: 13-20
 
 # only place this ssh-keys
@@ -258,3 +270,29 @@ ssh_keys:
     key: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFIzevq2nqgb0rBAEEcDEkAIu24aTiWIkem3+59a6h10 HaCraFu Petersilie
   - comment: Flupsy
     key: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHG1Y5nkEm3yUIF1nQkbO8G2qHgtAz5b5Os9o5hVjyQZ HaCraFu Flupsy
+
+location__wireless_profiles__to_merge:
+  - name: wp_ruote
+    ifaces:
+      - mode: ap
+        ssid: freifunk.hacrafu.de
+        encryption: none
+        network: ff_nat
+        radio: [11a_standard, 11g_standard]
+        ifname_hint: ff
+        owe_transition_ifname_hint: ffowe
+      - mode: ap
+        ssid: freifunk.hacrafu.de owe
+        encryption: owe
+        network: dhcp
+        radio: [11a_standard, 11g_standard]
+        ifname_hint: ffowe
+        owe_transition_ifname_hint: ff
+        ieee80211w: 2
+      - mode: mesh
+        mesh_id: Mesh-Freifunk-Berlin
+        radio: [11a_standard, 11g_standard, 11a_mesh]
+        mcast_rate: 12000
+        mesh_fwding: 0
+        mesh_nolearn: 1
+        ifname_hint: mesh
