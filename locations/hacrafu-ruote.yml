@@ -1,0 +1,298 @@
+---
+
+location: hacrafu-ruote
+location_nice: Petershagen/Eggersdorf
+# latitude: 52.0
+# longitude: 13.0
+contact_name: "Hacken Craften Funken e.V."
+contact_nickname: "HaCraFu e.V."
+contacts:
+  - "freifunk@hacrafu.de"
+
+hosts:
+  - hostname: hacrafu-ruote
+    role: corerouter
+    model: "genexis_pulse-ex400"
+    wireless_profile: wp_ruote
+    wifi_roaming: true
+    host__rclocal__to_merge:
+      - |
+        uci set network.vlan_22.ports='lan:t'
+        uci set network.vlan_23.ports='lan:t'
+        uci set network.vlan_24.ports='lan:t'
+        uci set network.vlan_25.ports='lan:t'
+        uci set network.vlan_26.ports='lan:t'
+        uci set network.vlan_27.ports='lan:t'
+        uci set network.vlan_28.ports='lan:t'
+        uci set network.vlan_29.ports='lan:t'
+        uci set network.vlan_40.ports='lan:t'
+        uci set network.vlan_41.ports='lan:t'
+        uci set network.vlan_42.ports='lan:t'
+        uci set network.vlan_50.ports='wan:u'
+        uci commit network; reload_config
+
+  - hostname: hacrafu-ruote-ap-10
+    role: ap
+    model: "tplink_cpe210-v1"
+    wireless_profile: wp_ruote
+    wifi_roaming: true
+
+  - hostname: hacrafu-ruote-ap-11
+    role: ap
+    model: "tplink_cpe210-v3"
+    wireless_profile: wp_ruote
+    wifi_roaming: true
+
+  - hostname: hacrafu-ruote-ap-12
+    role: ap
+    model: "tplink_cpe210-v3"
+    wireless_profile: wp_ruote
+    wifi_roaming: true
+
+  - hostname: hacrafu-ruote-ap-13
+    role: ap
+    model: "tplink_cpe210-v1"
+    wireless_profile: wp_ruote
+    wifi_roaming: true
+
+  - hostname: hacrafu-ruote-ap-14
+    role: ap
+    model: "tplink_cpe210-v3"
+    wireless_profile: wp_ruote
+    wifi_roaming: true
+
+  - hostname: hacrafu-ruote-ap-15
+    role: ap
+    model: "tplink_cpe210-v3"
+    wireless_profile: wp_ruote
+    wifi_roaming: true
+
+  - hostname: hacrafu-ruote-ap-20
+    role: ap
+    model: "tplink_cpe510-v2"
+    wireless_profile: wp_ruote
+    wifi_roaming: true
+
+  - hostname: hacrafu-ruote-ap-21
+    role: ap
+    model: "tplink_cpe510-v3"
+    wireless_profile: wp_ruote
+    wifi_roaming: true
+
+ipv6_prefix: "2001:bf7:850:2a00::/56"
+
+# DHCP    10.248.47.0/29
+# MESH    10.248.39.128/28
+# MGMT    10.248.39.144/28
+# TUNNEL  10.31.48.178/31
+
+networks:
+
+  # MESH - 5 GHz 802.11s - Core
+  - vid: 20
+    role: mesh
+    name: mesh_5g
+    prefix: 10.248.39.128/32
+    ipv6_subprefix: -20
+    mesh_ap: hacrafu-ruote
+    mesh_radio: 11a_standard
+    mesh_iface: mesh
+
+  # MESH - 2.4 GHz 802.11s - Core
+  - vid: 21
+    role: mesh
+    name: mesh_2g
+    prefix: 10.248.39.129/32
+    ipv6_subprefix: -21
+    mesh_ap: hacrafu-ruote
+    mesh_radio: 11g_standard
+    mesh_iface: mesh
+
+  # MESH - 2.4 GHz 802.11s - AP 10
+  - vid: 22
+    role: mesh
+    name: mesh_ap_10
+    prefix: 10.248.39.130/32
+    ipv6_subprefix: -22
+    mesh_ap: hacrafu-ruote-ap-10
+    mesh_radio: 11g_standard
+    mesh_iface: mesh
+
+  # MESH - 2.4 GHz 802.11s - AP 11
+  - vid: 23
+    role: mesh
+    name: mesh_ap_11
+    prefix: 10.248.39.131/32
+    ipv6_subprefix: -23
+    mesh_ap: hacrafu-ruote-ap-11
+    mesh_radio: 11g_standard
+    mesh_iface: mesh
+
+  # MESH - 2.4 GHz 802.11s - AP 12
+  - vid: 24
+    role: mesh
+    name: mesh_ap_12
+    prefix: 10.248.39.132/32
+    ipv6_subprefix: -24
+    mesh_ap: hacrafu-ruote-ap-12
+    mesh_radio: 11g_standard
+    mesh_iface: mesh
+
+  # MESH - 2.4 GHz 802.11s - AP 13
+  - vid: 25
+    role: mesh
+    name: mesh_ap_13
+    prefix: 10.248.39.133/32
+    ipv6_subprefix: -25
+    mesh_ap: hacrafu-ruote-ap-13
+    mesh_radio: 11g_standard
+    mesh_iface: mesh
+
+  # MESH - 2.4 GHz 802.11s - AP 14
+  - vid: 26
+    role: mesh
+    name: mesh_ap_14
+    prefix: 10.248.39.134/32
+    ipv6_subprefix: -26
+    mesh_ap: hacrafu-ruote-ap-14
+    mesh_radio: 11g_standard
+    mesh_iface: mesh
+
+  # MESH - 2.4 GHz 802.11s - AP 15
+  - vid: 27
+    role: mesh
+    name: mesh_ap_15
+    prefix: 10.248.39.135/32
+    ipv6_subprefix: -27
+    mesh_ap: hacrafu-ruote-ap-15
+    mesh_radio: 11g_standard
+    mesh_iface: mesh
+
+  # MESH - 5 GHz 802.11s - AP 20
+  - vid: 28
+    role: mesh
+    name: mesh_ap_20
+    prefix: 10.248.39.136/32
+    ipv6_subprefix: -28
+    mesh_ap: hacrafu-ruote-ap-20
+    mesh_radio: 11a_standard
+    mesh_iface: mesh
+
+  # MESH - 5 GHz 802.11s - AP 21
+  - vid: 29
+    role: mesh
+    name: mesh_ap_21
+    prefix: 10.248.39.137/32
+    ipv6_subprefix: -29
+    mesh_ap: hacrafu-ruote-ap-21
+    mesh_radio: 11a_standard
+    mesh_iface: mesh
+
+  # DHCP
+  - vid: 40
+    role: dhcp
+    inbound_filtering: true
+    enforce_client_isolation: false
+    prefix: 10.248.47.0/29
+    ipv6_subprefix: 0
+    assignments:
+      hacrafu-ruote: 1
+
+  # DHCP
+  - vid: 41
+    role: dhcp
+    name: ff_nat
+    nat: true
+    inbound_filtering: true
+    enforce_client_isolation: true
+    prefix: 192.168.0.0/24
+    ipv6_subprefix: 1
+    assignments:
+      hacrafu-ruote: 1
+
+  # MGMT
+  - vid: 42
+    role: mgmt
+    prefix: 10.248.39.144/28
+    gateway: 1
+    dns: 1
+    ipv6_subprefix: 2
+    assignments:
+      hacrafu-ruote: 1   # 45
+      hacrafu-ruote-ap-10: 2  # 46
+      hacrafu-ruote-ap-11: 3  # 47
+      hacrafu-ruote-ap-12: 4  # 48
+      hacrafu-ruote-ap-13: 5  # 49
+      hacrafu-ruote-ap-14: 6  # 50
+      hacrafu-ruote-ap-15: 7  # 51
+      hacrafu-ruote-ap-20: 8  # 52
+      hacrafu-ruote-ap-21: 9  # 53
+
+  # Uplink
+  - vid: 50
+    role: uplink
+
+  - role: tunnel
+    ifname: ts_wg0
+    mtu: 1280
+    prefix: 10.31.48.178/32
+    wireguard_port: 51820
+
+  - role: tunnel
+    ifname: ts_wg1
+    mtu: 1280
+    prefix: 10.31.48.179/32
+    wireguard_port: 51821
+
+# AP-id, wifi-channel, bandwidth, txpower
+location__channel_assignments_11a_standard__to_merge:
+  hacrafu-ruote: 36-40
+  hacrafu-ruote-ap-20: 36-40
+  hacrafu-ruote-ap-21: 36-40
+
+# AP-id, wifi-channel, bandwidth, txpower
+location__channel_assignments_11g_standard__to_merge:
+  hacrafu-ruote: 13-20
+  hacrafu-ruote-ap-10: 1-20
+  hacrafu-ruote-ap-11: 6-20
+  hacrafu-ruote-ap-12: 13-20
+  hacrafu-ruote-ap-13: 1-20
+  hacrafu-ruote-ap-14: 6-20
+  hacrafu-ruote-ap-15: 13-20
+
+# only place this ssh-keys
+ssh_keys:
+  - comment: Tom
+    key: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICIpPZouLOf+1WT9ylMa/9mX1dhLTy8W07Q8G5w7KKNz freifunk@hacrafu.de
+  - comment: Bob
+    key: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEHrBKcGS+pyrN4MvRNqg7TPA2EsJ0cDCYLjrDRlTO6k HaCraFu bob@bobgoehler.de
+  - comment: Peter
+    key: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFIzevq2nqgb0rBAEEcDEkAIu24aTiWIkem3+59a6h10 HaCraFu Petersilie
+  - comment: Flupsy
+    key: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHG1Y5nkEm3yUIF1nQkbO8G2qHgtAz5b5Os9o5hVjyQZ HaCraFu Flupsy
+
+location__wireless_profiles__to_merge:
+  - name: wp_ruote
+    ifaces:
+      - mode: ap
+        ssid: freifunk.hacrafu.de
+        encryption: none
+        network: ff_nat
+        radio: [11a_standard, 11g_standard]
+        ifname_hint: ff
+        owe_transition_ifname_hint: ffowe
+      - mode: ap
+        ssid: freifunk.hacrafu.de owe
+        encryption: owe
+        network: dhcp
+        radio: [11a_standard, 11g_standard]
+        ifname_hint: ffowe
+        owe_transition_ifname_hint: ff
+        ieee80211w: 2
+      - mode: mesh
+        mesh_id: Mesh-Freifunk-Berlin
+        radio: [11a_standard, 11g_standard, 11a_mesh]
+        mcast_rate: 12000
+        mesh_fwding: 0
+        mesh_nolearn: 1
+        ifname_hint: mesh
